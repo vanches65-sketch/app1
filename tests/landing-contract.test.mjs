@@ -33,3 +33,25 @@ test("root layout declares the Ufa-Okno language and metadata", () => {
   assert.match(layout, /lang="ru"/);
   assert.match(layout, /Уфа-Окно — готовые пластиковые окна в Уфе/);
 });
+
+test("mobile navigation keeps every landing anchor available", () => {
+  const styles = readProjectFile("src/app/globals.css");
+
+  assert.match(
+    styles,
+    /@media \(max-width: 900px\) \{[\s\S]*?\.site-nav \{[\s\S]*?display: flex;/,
+  );
+});
+
+test("catalog cards expose product names as third-level headings", () => {
+  const productCard = readProjectFile("src/components/landing/product-card.tsx");
+
+  assert.match(productCard, /<h3>\{product\.name\}<\/h3>/);
+});
+
+test("FAQ composes the installed accordion controls", () => {
+  const faqSection = readProjectFile("src/components/landing/faq-section.tsx");
+
+  assert.match(faqSection, /<AccordionTrigger>/);
+  assert.match(faqSection, /<AccordionContent>/);
+});

@@ -42,7 +42,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <Card className={cn("product-card", product.featured && "product-card-featured")}>
       <CardHeader>
         <CardDescription>ГОТОВОЕ РЕШЕНИЕ</CardDescription>
-        <CardTitle>{product.name}</CardTitle>
+        <CardTitle><h3>{product.name}</h3></CardTitle>
         <CardAction>{product.featured ? <Badge>Выбор для квартиры</Badge> : null}</CardAction>
       </CardHeader>
       <CardContent className="product-card-content">

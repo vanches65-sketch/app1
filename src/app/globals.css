@@ -855,7 +855,14 @@
 @media (max-width: 900px) {
   .hero-section { min-height: auto; }
   .site-header { grid-template-columns: 1fr auto; }
-  .site-nav { display: none; }
+  .site-nav {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: thin;
+  }
   .hero-copy { width: min(38rem, 100%); padding-bottom: 2rem; }
   .desk-scene { position: relative; top: auto; right: auto; width: 100%; height: 33rem; min-height: 0; margin-top: -1.5rem; }
   .cutting-mat { top: 4%; right: -11%; width: 86%; height: 84%; }
