@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+
+const projectRoot = new URL("..", import.meta.url);
+const readProjectFile = (path) =>
+  readFileSync(new URL(path, projectRoot), "utf8");
+
+test("home page composes the five Ufa-Okno landing sections", () => {
+  const page = readProjectFile("src/app/page.tsx");
+
+  assert.match(page, /HeroSection/);
+  assert.match(page, /BenefitsSection/);
+  assert.match(page, /CatalogSection/);
+  assert.match(page, /FaqSection/);
+  assert.match(page, /SiteFooter/);
+});
+
+test("landing content defines the three ready-made window offers", () => {
+  const dataPath = new URL("src/components/landing/landing-data.ts", projectRoot);
+
+  assert.equal(existsSync(dataPath), true);
+
+  const data = readFileSync(dataPath, "utf8");
+  assert.match(data, /single-window/);
+  assert.match(data, /double-window/);
+  assert.match(data, /balcony-block/);
+});
+
+test("root layout declares the Ufa-Okno language and metadata", () => {
+  const layout = readProjectFile("src/app/layout.tsx");
+
+  assert.match(layout, /lang="ru"/);
+  assert.match(layout, /Уфа-Окно — готовые пластиковые окна в Уфе/);
+});

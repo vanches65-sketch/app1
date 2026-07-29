@@ -18,7 +18,14 @@ export default [
     settings: {
       tailwindcss: {
         callees: ["cn", "cva"],
+        cssConfigPath: "src/app/globals.css",
       },
+    },
+  },
+  {
+    files: ["src/components/ui/carousel.tsx", "src/hooks/use-mobile.ts"],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
     },
   },
 ];

@@ -1,7 +1,17 @@
+import { BenefitsSection } from "@/components/landing/benefits-section";
+import { CatalogSection } from "@/components/landing/catalog-section";
+import { FaqSection } from "@/components/landing/faq-section";
+import { HeroSection } from "@/components/landing/hero-section";
+import { SiteFooter } from "@/components/landing/site-footer";
+
 export default function Home() {
-   return (
-   <div>
-       <h1>Привет!!! Ты - Самый Могучий!!!</h1>
-   </div>
-   );
+  return (
+    <main>
+      <HeroSection />
+      <BenefitsSection />
+      <CatalogSection />
+      <FaqSection />
+      <SiteFooter />
+    </main>
+  );
 }
