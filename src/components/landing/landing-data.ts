@@ -35,6 +35,18 @@ export type FaqItem = {
   answer: string;
 };
 
+export type Plan = {
+  id: "free" | "monthly" | "yearly";
+  name: string;
+  description: string;
+  price: string;
+  period: string;
+  features: string[];
+  cta: string;
+  href: string;
+  featured?: boolean;
+};
+
 export const navItems: NavItem[] = [
   { href: "#benefits", label: "Преимущества" },
   { href: "#catalog", label: "Каталог" },
@@ -132,5 +144,55 @@ export const faqItems: FaqItem[] = [
     question: "Доставляете ли по Уфе и пригороду?",
     answer:
       "Да, доставляем по Уфе и ближайшему пригороду. Точную стоимость и удобное окно доставки согласуем при заказе.",
+  },
+];
+
+export const plans: Plan[] = [
+  {
+    id: "free",
+    name: "Free",
+    description: "Базовый доступ без оплаты. Этого достаточно, чтобы попробовать сервис.",
+    price: "$0",
+    period: "",
+    features: [
+      "Доступ к каталогу готовых окон",
+      "Расчёт стоимости по телефону",
+      "Одна консультация замерщика",
+      "Базовые функции сервиса",
+    ],
+    cta: "Начать бесплатно",
+    href: "/sign-up",
+  },
+  {
+    id: "monthly",
+    name: "На месяц",
+    description: "Полный доступ на месяц без обязательств. Отмена в любой момент.",
+    price: "$10",
+    period: "/мес",
+    features: [
+      "Всё из тарифа Free",
+      "Полный доступ ко всем функциям",
+      "Приоритетная поддержка",
+      "Скидка на доставку и монтаж",
+      "Отмена в любой момент",
+    ],
+    cta: "Оформить на месяц",
+    href: process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_MONTHLY ?? "#",
+  },
+  {
+    id: "yearly",
+    name: "На год",
+    description: "Год полного доступа со скидкой 17% — два месяца в подарок.",
+    price: "$100",
+    period: "/год",
+    features: [
+      "Всё из тарифа Monthly",
+      "Экономия — два месяца в подарок",
+      "Личный менеджер",
+      "Приоритетная поддержка",
+    ],
+    cta: "Оформить на год",
+    href: process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK_YEARLY ?? "#",
+    featured: true,
   },
 ];

@@ -13,6 +13,7 @@ test("home page composes the five Ufa-Okno landing sections", () => {
   assert.match(page, /BenefitsSection/);
   assert.match(page, /CatalogSection/);
   assert.match(page, /FaqSection/);
+  assert.match(page, /PricingSection/);
   assert.match(page, /SiteFooter/);
 });
 
@@ -54,4 +55,16 @@ test("FAQ composes the installed accordion controls", () => {
 
   assert.match(faqSection, /<AccordionTrigger>/);
   assert.match(faqSection, /<AccordionContent>/);
+});
+
+test("pricing composes the three subscription plans before the footer", () => {
+  const page = readProjectFile("src/app/page.tsx");
+  const pricingSection = readProjectFile("src/components/landing/pricing-section.tsx");
+  const data = readProjectFile("src/components/landing/landing-data.ts");
+
+  assert.match(page, /<FaqSection \/>\s*<PricingSection \/>\s*<SiteFooter \/>/);
+  assert.match(pricingSection, /id="pricing"/);
+  assert.match(data, /id: "free"/);
+  assert.match(data, /price: "\$10"/);
+  assert.match(data, /price: "\$100"/);
 });
