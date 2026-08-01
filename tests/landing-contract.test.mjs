@@ -68,3 +68,14 @@ test("pricing composes the three subscription plans before the footer", () => {
   assert.match(data, /price: "\$10"/);
   assert.match(data, /price: "\$100"/);
 });
+
+test("paid pricing links attribute Checkout to the signed-in Clerk user", () => {
+  const pricingSection = readProjectFile("src/components/landing/pricing-section.tsx");
+
+  assert.match(pricingSection, /auth\(\)/);
+  assert.match(
+    pricingSection,
+    /href=\{[\s\S]*?"client_reference_id="[\s\S]*?encodeURIComponent\(userId\)[\s\S]*?\}/,
+  );
+  assert.match(pricingSection, /\/sign-in/);
+});

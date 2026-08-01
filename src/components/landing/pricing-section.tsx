@@ -1,11 +1,14 @@
 import { ArrowUpRight, Check } from "lucide-react";
+import { auth } from "@clerk/nextjs/server";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { plans } from "./landing-data";
 
-export function PricingSection() {
+export async function PricingSection() {
+  const { userId } = await auth();
+
   return (
     <section id="pricing" className="pricing-section section-shell">
       <div className="pricing-heading">
@@ -42,7 +45,16 @@ export function PricingSection() {
             </ul>
             <a
               className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "pricing-cta")}
-              href={plan.href}
+              href={
+                plan.id === "free" || plan.href === "#"
+                  ? plan.href
+                  : userId
+                    ? plan.href +
+                      (plan.href.includes("?") ? "&" : "?") +
+                      "client_reference_id=" +
+                      encodeURIComponent(userId)
+                    : "/sign-in"
+              }
             >
               {plan.cta}
               <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
